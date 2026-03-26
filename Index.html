@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Love ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+    }
+    h1 {
+      font-size: 3em;
+      animation: pulse 1s infinite;
+      z-index: 2;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    .heart {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background-color: red;
+      transform: rotate(-45deg);
+      animation: float 4s linear infinite;
+      cursor: pointer;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background-color: red;
+      border-radius: 50%;
+    }
+    .heart::before { top: -15px; left: 0; }
+    .heart::after { left: 15px; top: 0; }
+    @keyframes float {
+      0% { transform: translateY(0) rotate(-45deg); opacity: 1; }
+      100% { transform: translateY(-600px) rotate(-45deg); opacity: 0; }
+    }
+    #loveButton {
+      margin-top: 30px;
+      padding: 15px 30px;
+      font-size: 1.5em;
+      color: #fff;
+      background-color: #ff4b5c;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 2;
+    }
+    #loveButton:hover { background-color: #ff2e3c; }
+    #messages {
+      margin-top: 20px;
+      font-size: 1.5em;
+      line-height: 1.5;
+      max-width: 600px;
+      opacity: 0;
+      transition: opacity 1s;
+      z-index: 2;
+    }
+    #passwordScreen {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.95);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      z-index: 10;
+    }
+    #passwordInput {
+      padding: 10px;
+      font-size: 1.2em;
+      border-radius: 5px;
+      border: none;
+      margin-top: 10px;
+    }
+    #submitPassword {
+      margin-top: 10px;
+      padding: 10px 20px;
+      font-size: 1em;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background-color: #ff4b5c;
+      color: white;
+    }
+    #slideshow {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0.5;
+      animation: fade 20s infinite;
+    }
+    @keyframes fade {
+      0%, 25% { opacity: 0.3; }
+      50% { opacity: 0.6; }
+      75% { opacity: 0.3; }
+      100% { opacity: 0.3; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background slideshow -->
+  <img id="slideshow" src="https://placekitten.com/800/600" alt="Slideshow">
+
+  <!-- Password Screen -->
+  <div id="passwordScreen">
+    <h2>Enter the secret password ❤️</h2>
+    <input type="password" id="passwordInput" placeholder="Type your password">
+    <button id="submitPassword">Enter</button>
+  </div>
+
+  <h1>I love you endlessly 💕</h1>
+  <button id="loveButton">Click Me 💖</button>
+  <div id="messages"></div>
+
+  <!-- Audio -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Password functionality
+    const correctPassword = "iloveyou"; // Change this to your secret password
+    const passwordScreen = document.getElementById('passwordScreen');
+    const passwordInput = document.getElementById('passwordInput');
+    const submitPassword = document.getElementById('submitPassword');
+    const bgMusic = document.getElementById('bgMusic');
+
+    submitPassword.addEventListener('click', () => {
+      if(passwordInput.value === correctPassword) {
+        passwordScreen.style.display = 'none';
+        bgMusic.play();
+      } else {
+        alert("Wrong password! Try again ❤️");
+      }
+    });
+
+    // Floating hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+      document.body.appendChild(heart);
+
+      // Clicking heart shows hidden message
+      heart.addEventListener('click', () => {
+        alert("You make my world brighter every day 🌟");
+      });
+
+      setTimeout(() => heart.remove(), 4000);
+    }
+    setInterval(createHeart, 300);
+
+    // Typing animation messages
+    const messagesArray = [
+      "You are my sunshine in every storm ☀️",
+      "Every moment with you is magic ✨",
+      "My heart beats for you, always 💓",
+      "I love you more than words can ever say ❤️"
+    ];
+    const messagesDiv = document.getElementById('messages');
+    let messageIndex = 0;
+
+    function typeMessage(message, element, callback) {
+      element.textContent = "";
+      let i = 0;
+      const interval = setInterval(() => {
+        element.textContent += message[i];
+        i++;
+        if(i >= message.length) {
+          clearInterval(interval);
+          if(callback) callback();
+        }
+      }, 50);
+    }
+
+    const loveButton = document.getElementById('loveButton');
+    loveButton.addEventListener('click', () => {
+      messagesDiv.style.opacity = 1;
+      typeMessage(messagesArray[messageIndex], messagesDiv, () => {
+        messageIndex = (messageIndex + 1) % messagesArray.length;
+      });
+    });
+
+    // Slideshow images
+    const slideshow = document.getElementById('slideshow');
+    const images = [
+      "https://placekitten.com/800/600",
+      "https://placekitten.com/801/600",
+      "https://placekitten.com/802/600"
+    ];
+    let imgIndex = 0;
+    setInterval(() => {
+      imgIndex = (imgIndex + 1) % images.length;
+      slideshow.src = images[imgIndex];
+    }, 7000);
+  </script>
+</body>
+</html>
